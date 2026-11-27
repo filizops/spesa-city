@@ -11,7 +11,7 @@ Se un supermercato resta senza offerte, va bene così: l'app lo segnala. Non rie
 ## Passi
 
 1. `git pull --ff-only`
-2. `python scripts/screening.py` — legge da PromoQui i volantini validi per Milano e Trieste e riscrive `data/offers.json`.
+2. `python scripts/screening.py` — legge da PromoQui i volantini validi per Milano, Trieste e Bologna e riscrive `data/offers.json`.
    Dura qualche minuto e stampa quante offerte ha trovato per supermercato.
 3. `python scripts/validate_offers.py` — deve stampare `OK`.
 4. Se è tutto a posto: commit del solo `data/offers.json` su `main` con messaggio `Screening volantini AAAA-MM-GG`, poi `git push origin main`.
@@ -31,7 +31,7 @@ Se un supermercato resta senza offerte, va bene così: l'app lo segnala. Non rie
 ## Limiti noti
 
 - PromoQui non riporta peso o formato: per questo l'app confronta i prezzi solo fra prodotti dello stesso tipo e della stessa marca.
-- Conad e IperCoop di Trieste e i supermercati Bosco spesso non hanno offerte con prezzo leggibile su PromoQui.
+- Conad (Trieste e Bologna), IperCoop di Trieste e i supermercati Bosco spesso non hanno offerte con prezzo leggibile su PromoQui.
 
 ## Formato del file
 

@@ -1,5 +1,5 @@
 // Service worker: prima la rete (così l'app è sempre aggiornata), la copia salvata solo se sei offline.
-const CACHE = 'spesa-city-v1';
+const CACHE = 'spesa-city-v2';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/data.js', 'js/art.js', 'js/world.js', 'js/ui.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {

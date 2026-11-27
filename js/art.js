@@ -102,8 +102,7 @@ const Art = {
 
   hall(c, bx, by, kind) { // 96x80
     const x = bx * 16, y = by * 16;
-    const stone = kind === 'duomo' ? '#f3e7e1' : '#ece3cc';
-    const dark = kind === 'duomo' ? '#c9b6ad' : '#cfc4a8';
+    const [stone, dark] = { duomo: ['#f3e7e1', '#c9b6ad'], torri: ['#eab08c', '#bf7752'] }[kind] || ['#ece3cc', '#cfc4a8'];
     R(c, 'rgba(0,0,0,.18)', x + 2, y + 78, 94, 3);
     R(c, '#4a4336', x + 2, y + 27, 92, 53);
     R(c, stone, x + 3, y + 28, 90, 51);
@@ -117,6 +116,18 @@ const Art = {
         R(c, '#4a4336', sx + 2, top, 2, h); R(c, stone, sx + 2, top + 1, 1, h);
       });
       R(c, '#f2b705', x + 47, y + 4, 2, 3);
+    } else if (kind === 'torri') {
+      // Due torri dietro il tetto: una alta e dritta, una bassa e pendente
+      const brick = '#b9714d', hi = '#d48a62', ink = '#4a2a1a';
+      R(c, ink, x + 37, y - 27, 11, 49); R(c, brick, x + 38, y - 26, 9, 48); R(c, hi, x + 38, y - 26, 2, 48);
+      for (const mx of [x + 37, x + 41, x + 45]) R(c, ink, mx, y - 30, 3, 3);
+      for (const fy of [y - 18, y - 5, y + 8]) R(c, ink, x + 41, fy, 2, 4);
+      for (let i = 0; i < 4; i++) {
+        const sx = x + 51 + i, sy = y + 14 - i * 7;
+        R(c, ink, sx, sy - 1, 10, 9); R(c, brick, sx + 1, sy, 8, 8); R(c, hi, sx + 1, sy, 2, 8);
+      }
+      R(c, ink, x + 56, y - 4, 2, 3);
+      R(c, '#8d3f2d', x + 1, y + 20, 94, 9); R(c, '#b5533c', x + 2, y + 21, 92, 6);
     } else {
       R(c, '#8d3f2d', x + 1, y + 20, 94, 9); R(c, '#b5533c', x + 2, y + 21, 92, 6);
       R(c, '#4a4336', x + 36, y + 4, 24, 18); R(c, stone, x + 37, y + 5, 22, 17);

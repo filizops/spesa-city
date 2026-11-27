@@ -27,6 +27,10 @@ const STORES = {
   gigante:   { name: 'Il Gigante',   sign: '#e2001a', text: '#ffffff', roof: '#1d6b3a', wall: '#f3f1e7', url: 'https://www.ilgigante.net' },
   bosco:     { name: 'Bosco',        sign: '#1d6b3a', text: '#ffffff', roof: '#6b4a2b', wall: '#f1ecdf', url: null },
   ins:       { name: "In's Mercato", sign: '#e30613', text: '#ffffff', roof: '#f2b705', wall: '#fff6e0', url: 'https://www.insmercato.it', discount: true },
+  md:        { name: 'MD',           sign: '#ffd400', text: '#e30613', roof: '#e30613', wall: '#fff8dc', url: 'https://www.mdspa.it', discount: true },
+  famila:    { name: 'Famila',       sign: '#ffffff', text: '#e2001a', roof: '#2e8b3a', wall: '#f3f1e7', url: 'https://www.famila.it' },
+  crai:      { name: 'Crai',         sign: '#e30613', text: '#ffffff', roof: '#1d4f91', wall: '#eef2f7', url: 'https://www.crai-supermercati.it' },
+  dpiu:      { name: 'Dpiù',         sign: '#003a8c', text: '#ffffff', roof: '#f39200', wall: '#eef1f6', url: 'https://www.dpiu.it', discount: true },
 };
 
 const CITIES = {
@@ -42,6 +46,12 @@ const CITIES = {
     others: ['eurospin', 'aldi', 'bosco', 'ins'],
     theme: { path: '#e6d3a3', path2: '#d3bd87', hall: 'torre', sea: true },
   },
+  bologna: {
+    name: 'Bologna', icon: '🍝', tag: 'La città delle Due Torri',
+    main: ['esselunga', 'lidl', 'despar', 'conad', 'pam'],
+    others: ['coop', 'ipercoop', 'eurospin', 'aldi', 'penny', 'md', 'carrefour', 'famila', 'crai', 'ins', 'dpiu'],
+    theme: { path: '#d9b08c', path2: '#c69872', hall: 'torri', sea: false },
+  },
 };
 
 const MAX_FAVS = 2;
@@ -49,8 +59,8 @@ const MAX_FAVS = 2;
 // ----- Stato salvato sul telefono -----
 const State = {
   city: null,
-  favs: { milano: [], trieste: [] },
-  cart: { milano: [], trieste: [] },
+  favs: Object.fromEntries(Object.keys(CITIES).map(c => [c, []])),
+  cart: Object.fromEntries(Object.keys(CITIES).map(c => [c, []])),
   load() {
     try {
       const s = JSON.parse(localStorage.getItem('spesa-city') || '{}');

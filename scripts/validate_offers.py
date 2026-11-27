@@ -7,6 +7,8 @@ from pathlib import Path
 EXPECTED = {
     "trieste": ["despar", "lidl", "pam", "ipercoop", "conad", "eurospin", "aldi", "bosco", "ins"],
     "milano": ["esselunga", "carrefour", "lidl", "conad", "coop", "pam", "eurospin", "penny", "aldi", "gigante"],
+    "bologna": ["esselunga", "lidl", "despar", "conad", "pam", "coop", "ipercoop", "eurospin", "aldi", "penny", "md",
+                "carrefour", "famila", "crai", "ins", "dpiu"],
 }
 CATS = {"frutta", "carne", "latticini", "dispensa", "bevande", "dolci", "surgelati", "casa"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

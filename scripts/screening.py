@@ -1,4 +1,4 @@
-"""Screening volantini: legge da PromoQui le offerte in corso per Milano e Trieste e scrive data/offers.json.
+"""Screening volantini: legge da PromoQui le offerte in corso per Milano, Trieste e Bologna e scrive data/offers.json.
 
 Uso:  python scripts/screening.py
 Non inventa nulla: ogni offerta viene dai dati pubblicati nella pagina del volantino.
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "offers.json"
 BASE = "https://www.promoqui.it"
-MAX_FLYERS = 4          # volantini letti per supermercato
+MAX_FLYERS = 6          # volantini letti per supermercato
 MAX_OFFERS = 80         # offerte tenute per supermercato
 PAUSE = 0.7             # secondi tra una richiesta e l'altra
 
@@ -43,6 +43,24 @@ STORES = {
         "penny": {"slugs": ["penny", "penny-market"]},
         "aldi": {"slugs": ["aldi"]},
         "gigante": {"slugs": ["il-gigante"]},
+    },
+    "bologna": {
+        "esselunga": {"slugs": ["esselunga"]},
+        "lidl": {"slugs": ["lidl"]},
+        "despar": {"slugs": ["despar", "eurospar"]},
+        "conad": {"slugs": ["conad", "conad-city"], "fallback": ["conad-superstore", "spazio-conad"]},
+        "pam": {"slugs": ["pam", "pam-panorama"]},
+        "coop": {"slugs": ["coop"]},
+        "ipercoop": {"slugs": ["ipercoop"]},
+        "eurospin": {"slugs": ["eurospin"]},
+        "aldi": {"slugs": ["aldi"]},
+        "penny": {"slugs": ["penny"]},
+        "md": {"slugs": ["md"]},
+        "carrefour": {"slugs": ["carrefour", "carrefour-market", "carrefour-express"]},
+        "famila": {"slugs": ["famila"]},
+        "crai": {"slugs": ["crai"]},
+        "ins": {"slugs": ["ins", "in-s"]},
+        "dpiu": {"slugs": ["dpiu"]},
     },
 }
 
